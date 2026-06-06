@@ -1,0 +1,36 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Generated outputs
+*.dxf
+*.svg
+!docs/**/*.svg
+output*/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local data (don't commit OCR inputs / exports)
+*.CSV
+!examples/*.csv
+*.xlsx
+!examples/*.xlsx

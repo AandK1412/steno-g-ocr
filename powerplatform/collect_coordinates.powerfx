@@ -1,0 +1,28 @@
+// collect_coordinates.powerfx
+// ----------------------------------------------------------------------------
+// Power Apps formula (Power Fx) used in STeNo-G.
+//
+// Reads the bounding boxes produced by the built-in TextRecognizer control,
+// stores them in a collection named "Cords", and hands the result to a Power
+// Automate flow ("ToExcel") that serialises the data to JSON and saves it as a
+// CSV file. The Python plotters (csv_to_svg.py / csv_to_dxf.py) then consume
+// that CSV.
+//
+// Attach this to the OnSelect of the "Extract / Export" button.
+
+ClearCollect(
+    Cords,
+    ForAll(
+        TextRecognizer.Results,
+        {
+            Text:   ThisRecord.Text,
+            Top:    ThisRecord.BoundingBox.Top,
+            Left:   ThisRecord.BoundingBox.Left,
+            Width:  ThisRecord.BoundingBox.Width,
+            Height: ThisRecord.BoundingBox.Height
+        }
+    )
+);
+
+// Send the collection to the Power Automate flow as JSON.
+ToExcel.Run(JSON(Cords, JSONFormat.IncludeBinaryData))
